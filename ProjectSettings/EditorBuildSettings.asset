@@ -9,8 +9,8 @@ EditorBuildSettings:
     path: Assets/Scenes/FirstMenu.unity
     guid: 3f09d4894c345bd4da7c862133487db2
   - enabled: 1
-    path: Assets/Scenes/Classroom.unity
-    guid: 679f77f7f4421514f9fab15c03652dc6
+    path: Assets/Scenes/class.unity
+    guid: 96fbaca268d755549b5eef383478fd4f
   - enabled: 1
     path: Assets/Scenes/Game_LV1.unity
     guid: 50db4f127493d1b4694ff4faa9d15afb
