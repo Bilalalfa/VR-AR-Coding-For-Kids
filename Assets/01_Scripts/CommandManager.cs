@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
@@ -17,8 +17,6 @@ public class CommandManager : MonoBehaviour
         List<CommandType> compiledProgram = new List<CommandType>();
         Debug.Log("MENGANALISA PAPAN PROGRAM...");
 
-        int pendingLoops = 1;
-
         for (int i = 0; i < programSockets.Count; i++)
         {
             XRSocketInteractor socket = programSockets[i];
@@ -33,28 +31,45 @@ public class CommandManager : MonoBehaviour
 
                 if (block != null)
                 {
-                    // Cek apakah ini balok Loop Custom
+                    // 🔴 LOGIKA BARU: Cek apakah ini balok Loop (Membaca ke Kiri)
                     if (block.commandType == CommandType.LoopCustom)
                     {
-                        pendingLoops = block.loopCount;
-                        Debug.Log($"[LOOP] Ditemukan Loop! Balok selanjutnya digandakan {pendingLoops} kali.");
+                        // Pastikan ada balok di sebelah kirinya
+                        if (compiledProgram.Count > 0)
+                        {
+                            // Intip balok terakhir yang baru masuk ke daftar (balok sebelah kiri)
+                            CommandType perintahKiri = compiledProgram[compiledProgram.Count - 1];
+
+                            // Ambil angka loop dari balok UI (Minimal 1)
+                            int angkaLoop = Mathf.Max(1, block.loopCount);
+
+                            // Kurangi 1, karena balok aslinya sudah masuk daftar dan akan jalan 1x
+                            int jumlahTambahan = angkaLoop - 1;
+
+                            // Fotokopi perintahnya!
+                            for (int j = 0; j < jumlahTambahan; j++)
+                            {
+                                compiledProgram.Add(perintahKiri);
+                            }
+
+                            Debug.Log($"[LOOP] Blok [{perintahKiri}] digandakan tambahan {jumlahTambahan} kali.");
+                        }
+                        else
+                        {
+                            Debug.LogWarning("⚠️ Balok Loop ditaruh di awal! Tidak ada blok di kirinya untuk digandakan.");
+                        }
                     }
+                    // 🟢 JIKA INI BALOK NORMAL (Maju, Putar, dll)
                     else
                     {
-                        // Masukkan balok perintah sebanyak jumlah loop yang tersimpan
-                        for (int loopCount = 0; loopCount < pendingLoops; loopCount++)
-                        {
-                            compiledProgram.Add(block.commandType);
-                        }
-                        Debug.Log($"[SUKSES] Membaca blok {block.commandType} ({pendingLoops}x)");
-
-                        // Kembalikan loop ke 1 agar balok berikutnya tidak ikut tergandakan
-                        pendingLoops = 1;
+                        compiledProgram.Add(block.commandType);
+                        Debug.Log($"[SUKSES] Membaca blok {block.commandType}");
                     }
                 }
             }
         }
 
+        // TAHAP EKSEKUSI
         if (compiledProgram.Count > 0)
         {
             if (charController != null)
@@ -65,7 +80,7 @@ public class CommandManager : MonoBehaviour
         }
         else
         {
-            Debug.LogError("Papan kosong atau hanya berisi balok Loop!");
+            Debug.LogError("Papan kosong atau hanya berisi balok Loop di awal!");
         }
     }
 
@@ -103,5 +118,10 @@ public class CommandManager : MonoBehaviour
         }
 
         Debug.Log("[RESET] Papan bersih tanpa Error, dan Kucing kembali ke Start!");
+    }
+
+    public void GoToFirstMenu()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("FirstMenu");
     }
 }

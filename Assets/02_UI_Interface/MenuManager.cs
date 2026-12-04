@@ -51,7 +51,7 @@ public class ContentManager : MonoBehaviour
     public void CloseAll()
     {
         if (infographic != null)
-            infographic.SetActive(false);
+            infographic.SetActive(true);
 
         if (videoObject != null)
             videoObject.SetActive(false);
@@ -60,11 +60,17 @@ public class ContentManager : MonoBehaviour
             powerpoint.SetActive(false);
 
         if (chatgptCanvas != null)
-            chatgptCanvas.SetActive(false);
+            chatgptCanvas.SetActive(true);
 
         if (videoPlayer != null)
         {
             videoPlayer.Stop();
         }
+    }
+
+    public void GoToFirstMenu()
+    {
+        CloseAll();
+        UnityEngine.SceneManagement.SceneManager.LoadScene("FirstMenu");
     }
 }

@@ -5,18 +5,58 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
+  - enabled: 0
+    path: Assets/Scenes/Login Page.unity
+    guid: 1a60e3afa73259e449d8d9f04bc34133
   - enabled: 1
     path: Assets/Scenes/FirstMenu.unity
-    guid: 3f09d4894c345bd4da7c862133487db2
+    guid: 0c577caf0c672044c910f9ab888e2c58
   - enabled: 1
-    path: Assets/Scenes/class.unity
+    path: Assets/Scenes/Class2.unity
+    guid: 518169c39617b594aa500d981128a235
+  - enabled: 1
+    path: Assets/Scenes/Class3.unity
+    guid: af5d7d223a2502448b4512bf44b9435a
+  - enabled: 0
+    path: Assets/Scenes/Scenes/class.unity
     guid: 96fbaca268d755549b5eef383478fd4f
+  - enabled: 0
+    path: Assets/Scenes/Scenes/class 1.unity
+    guid: cd76e5d71925531468f42e4ee2fa6427
+  - enabled: 0
+    path: Assets/Scenes/Scenes/class 2.unity
+    guid: 235689b51d5c4554385a91bdaac91116
+  - enabled: 0
+    path: Assets/Scenes/Scenes/class 3.unity
+    guid: 843ce7e204c6b524e8000e5a231a3916
+  - enabled: 0
+    path: Assets/Scenes/Scenes/class 4.unity
+    guid: 5816754dee6d05d4a81d81d2c9f9fdd8
+  - enabled: 1
+    path: Assets/Scenes/Class4.unity
+    guid: c224bf096f6c74c37b1af85855eebc9f
+  - enabled: 1
+    path: Assets/Scenes/Class5.unity
+    guid: bd7be1d6d9d527245b0e45a4a9acf105
+  - enabled: 1
+    path: Assets/Scenes/Class6.unity
+    guid: 191cae06869b06946835896d0a721749
   - enabled: 1
     path: Assets/Scenes/Game_LV1.unity
-    guid: 50db4f127493d1b4694ff4faa9d15afb
+    guid: 24ae6452e3ddfcd40a3587da351df56c
   - enabled: 1
     path: Assets/Scenes/Game_LV2.unity
-    guid: a8816f3e30276224288b6c935ed64ff6
+    guid: c2b26d7e17c78ea4a8eb2a112a757525
+  - enabled: 1
+    path: Assets/Scenes/Game_LV3.unity
+    guid: f42e4ab513e030541b5c62f0602d31b0
+  - enabled: 1
+    path: Assets/Scenes/Game_LV4.unity
+    guid: 80471baed6a5dcb4a9f2aeb7414a6d4a
+  - enabled: 1
+    path: Assets/Scenes/Game_LV5.unity
+    guid: 546c31ca178a9e4498aa7e11ed7c532b
   m_configObjects:
+    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 4170851867715ad4dbf71dd9d6e41b91, type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 89c767e2a8e258849831eb4a6547ce55, type: 2}
-    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: aad0830541c652d4a8132de917faa7f2, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: ba46728c1d2a49443ae5034fd71fe96e, type: 2}

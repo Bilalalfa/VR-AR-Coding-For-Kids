@@ -9,12 +9,19 @@ public class CharController : MonoBehaviour
     public float moveDuration = 0.5f;
 
     [Tooltip("Atur seberapa tinggi efek pantulan kucing saat melangkah maju")]
-    public float tinggiLompatan = 1.0f; // Bisa Anda kecilkan jadi 0.5 jika dirasa terlalu tinggi
+    public float tinggiLompatan = 1.0f;
 
     [Header("Efek Visual & Suara")]
     public ParticleSystem efekMenang;
-    public AudioClip suaraKoin;
     public GameObject efekAmbilKoinPrefab;
+
+    [Space(10)]
+    [Tooltip("Masukkan file audio MP3/WAV ke kotak-kotak ini")]
+    public AudioClip suaraKoin;
+    public AudioClip suaraLompat;
+    public AudioClip suaraPutarKanan;
+    public AudioClip suaraPutarKiri;
+    public AudioClip suaraMenang;
 
     private Vector3 posisiAwal;
     private Quaternion rotasiAwal;
@@ -59,12 +66,25 @@ public class CharController : MonoBehaviour
 
         if (rb != null)
         {
+            // Mencegah error kuning di konsol
+            if (!rb.isKinematic)
+            {
+                rb.velocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+            }
             rb.isKinematic = true;
-            rb.velocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
         }
 
         StartCoroutine(ExecuteProgramCoroutine(program));
+    }
+
+    // Fungsi bantuan untuk memutar suara dengan mudah
+    private void PutarSuara(AudioClip klip)
+    {
+        if (klip != null)
+        {
+            AudioSource.PlayClipAtPoint(klip, transform.position);
+        }
     }
 
     private IEnumerator ExecuteProgramCoroutine(List<CommandType> program)
@@ -78,23 +98,24 @@ public class CharController : MonoBehaviour
             switch (cmd)
             {
                 case CommandType.Maju:
+                    PutarSuara(suaraLompat); // Mainkan Suara Lompat
                     yield return StartCoroutine(MoveForward());
                     yield return StartCoroutine(CekJurang());
                     break;
 
                 case CommandType.PutarKanan:
+                    PutarSuara(suaraPutarKanan); // Mainkan Suara Belok Kanan
                     yield return StartCoroutine(Turn(90f));
                     break;
 
                 case CommandType.PutarKiri:
+                    PutarSuara(suaraPutarKiri); // Mainkan Suara Belok Kiri
                     yield return StartCoroutine(Turn(-90f));
                     break;
 
                 case CommandType.AmbilKoin:
                     yield return StartCoroutine(AmbilKoin());
                     break;
-
-                    // (Perintah Lompat khusus sudah dihapus sesuai permintaan)
             }
 
             // Jeda antar perintah (kecuali balok terakhir)
@@ -110,6 +131,8 @@ public class CharController : MonoBehaviour
             if (sudahMenang)
             {
                 Debug.Log("🎉 MENANG!");
+                PutarSuara(suaraMenang); // Mainkan Suara Menang!
+
                 if (efekMenang != null)
                 {
                     efekMenang.gameObject.SetActive(true);
@@ -153,7 +176,7 @@ public class CharController : MonoBehaviour
         }
     }
 
-    // --- GERAKAN MAJU (SEKARANG DENGAN EFEK LOMPAT / BOUNCE) ---
+    // --- GERAKAN MAJU ---
     private IEnumerator MoveForward()
     {
         Vector3 startPos = transform.position;
@@ -162,23 +185,15 @@ public class CharController : MonoBehaviour
 
         while (elapsedTime < moveDuration)
         {
-            // Hitung persentase waktu dari 0.0 ke 1.0
             float persentase = elapsedTime / moveDuration;
-
-            // Hitung posisi mendatar (maju lurus)
             Vector3 posisiSaatIni = Vector3.Lerp(startPos, endPos, persentase);
-
-            // 🔴 SUNTIKAN EFEK LOMPAT: Tambahkan ketinggian melengkung (parabola) dengan rumus Sinus
             posisiSaatIni.y += Mathf.Sin(persentase * Mathf.PI) * tinggiLompatan;
-
-            // Terapkan posisi ke tubuh Kucing
             transform.position = posisiSaatIni;
 
             elapsedTime += Time.deltaTime;
             yield return null;
         }
 
-        // Pastikan mendarat persis di titik akhir
         transform.position = endPos;
     }
 
@@ -203,10 +218,7 @@ public class CharController : MonoBehaviour
     {
         if (koinDiBawahKaki != null)
         {
-            if (suaraKoin != null)
-            {
-                AudioSource.PlayClipAtPoint(suaraKoin, transform.position);
-            }
+            PutarSuara(suaraKoin);
 
             if (efekAmbilKoinPrefab != null)
             {
@@ -232,9 +244,12 @@ public class CharController : MonoBehaviour
 
         if (rb != null)
         {
+            if (!rb.isKinematic)
+            {
+                rb.velocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+            }
             rb.isKinematic = true;
-            rb.velocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
         }
 
         transform.position = posisiAwal;
