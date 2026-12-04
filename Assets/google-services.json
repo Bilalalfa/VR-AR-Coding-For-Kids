@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "924949832074",
+    "project_id": "kidsvr-c25c8",
+    "storage_bucket": "kidsvr-c25c8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:924949832074:android:c80319006b62417520a873",
+        "android_client_info": {
+          "package_name": "com.DefaultCompany.VRARCodingForKids"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4diCsgummBiDiGv8XcdbXKOBO7xJInVI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
